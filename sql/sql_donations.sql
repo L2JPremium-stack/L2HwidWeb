@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS site_donations (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  account VARCHAR(64) NOT NULL,
+  cpf CHAR(11) NOT NULL,
+  tickets INT UNSIGNED NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  coins INT UNSIGNED NOT NULL,
+  bonus_coins INT UNSIGNED NOT NULL DEFAULT 0,
+  total_coins INT UNSIGNED NOT NULL,
+  mp_payment_id VARCHAR(64) DEFAULT NULL,
+  mp_status VARCHAR(32) NOT NULL DEFAULT 'pending',
+  qr_code MEDIUMTEXT DEFAULT NULL,
+  qr_code_base64 MEDIUMTEXT DEFAULT NULL,
+  ticket_url TEXT DEFAULT NULL,
+  credited TINYINT(1) NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  updated_at INT UNSIGNED DEFAULT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_mp_payment_id (mp_payment_id),
+  KEY idx_account (account),
+  KEY idx_status (mp_status),
+  KEY idx_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

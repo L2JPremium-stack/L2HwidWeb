@@ -1,0 +1,22 @@
+Options -Indexes
+
+php_value display_errors 0
+php_value display_startup_errors 0
+php_value max_execution_time 30
+php_value max_input_vars 1000
+php_value post_max_size 20M
+
+<FilesMatch "^(config|db|phpinfo)\.php$|\.sql$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?:data|includes|logs|partials|sql)(?:/|$) - [F,L]
+</IfModule>

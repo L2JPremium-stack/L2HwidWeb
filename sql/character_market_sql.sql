@@ -1,0 +1,40 @@
+CREATE TABLE IF NOT EXISTS site_character_market (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  char_id INT NOT NULL,
+  char_name VARCHAR(35) NOT NULL,
+  seller_account VARCHAR(45) NOT NULL,
+  buyer_account VARCHAR(45) DEFAULT NULL,
+  escrow_account VARCHAR(64) NOT NULL,
+  price_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  fee_percent INT NOT NULL DEFAULT 0,
+  fee_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  seller_credit INT NOT NULL DEFAULT 0,
+  seller_credited TINYINT(1) NOT NULL DEFAULT 0,
+  mp_payment_id VARCHAR(64) DEFAULT NULL,
+  mp_status VARCHAR(40) NOT NULL DEFAULT 'none',
+  qr_code MEDIUMTEXT DEFAULT NULL,
+  ticket_url TEXT DEFAULT NULL,
+  status ENUM('listed','pending_payment','sold','cancelled','error') NOT NULL DEFAULT 'listed',
+  created_at INT UNSIGNED NOT NULL,
+  updated_at INT UNSIGNED DEFAULT NULL,
+  sold_at INT UNSIGNED DEFAULT NULL,
+  PRIMARY KEY (id),
+  KEY idx_char_status (char_id, status),
+  KEY idx_status (status),
+  KEY idx_mp_payment_id (mp_payment_id),
+  KEY idx_seller (seller_account),
+  KEY idx_buyer (buyer_account)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS site_character_market_audit (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  sale_id INT UNSIGNED NOT NULL,
+  actor_account VARCHAR(45) NOT NULL,
+  action VARCHAR(40) NOT NULL,
+  details TEXT DEFAULT NULL,
+  ip VARCHAR(45) DEFAULT NULL,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_sale (sale_id),
+  KEY idx_actor (actor_account)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

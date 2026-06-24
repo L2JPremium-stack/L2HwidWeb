@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS `site_balance_withdrawals` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `account` VARCHAR(64) NOT NULL,
+  `amount_balance` INT UNSIGNED NOT NULL,
+  `amount_brl` DECIMAL(10,2) NOT NULL,
+  `pix_key_type` ENUM('cpf','cnpj','email','phone','random') NOT NULL DEFAULT 'random',
+  `pix_key` VARCHAR(140) NOT NULL,
+  `status` ENUM('pending','processing','paid','rejected','cancelled','api_error') NOT NULL DEFAULT 'pending',
+  `admin_note` VARCHAR(255) DEFAULT NULL,
+  `processed_by` VARCHAR(64) DEFAULT NULL,
+  `payout_provider` VARCHAR(32) DEFAULT NULL,
+  `payout_reference` VARCHAR(120) DEFAULT NULL,
+  `payout_response` MEDIUMTEXT DEFAULT NULL,
+  `ip` VARCHAR(45) DEFAULT NULL,
+  `created_at` INT UNSIGNED NOT NULL,
+  `updated_at` INT UNSIGNED DEFAULT NULL,
+  `paid_at` INT UNSIGNED DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_account_status` (`account`, `status`),
+  KEY `idx_status_created` (`status`, `created_at`),
+  KEY `idx_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
